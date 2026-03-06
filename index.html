@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bookmarklet Installer</title>
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .button {
+            display: inline-block;
+            min-height: 40px;
+            min-width: 100px;
+            padding: 10px 15px;
+            background-color: white;
+            color: #3B2E2E;
+            font-weight: bolder;
+            border-radius: 30px;
+            border: 1px solid #ccc;
+            text-decoration: none;
+            line-height: 40px;
+            text-align: center;
+        }
+
+        .content {
+            background-color: #DAECF6;
+            border: 1px solid #C4DDEF;
+            min-height: 100px;
+            width: auto;
+            margin: 20px 10px 20px 20px;
+            padding: 20px 10px 20px 20px;
+        }
+
+        .bookmarklet {
+            margin-bottom: 20px;
+            display: none; /* Hidden by default */
+        }
+
+        .form-container {
+            display: none; /* Hidden by default */
+        }
+
+        .instructions {
+            margin-top: 20px;
+            display: none; /* Hidden by default */
+        }
+
+        a:visited, a {
+            color: #3B2E2E;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <!-- Bookmarklet View -->
+        <div id="bookmarklet-view" class="bookmarklet">
+            <a id="bookmarklet-btn" class="button" href="#">Bookmarklet</a>
+            <span> &lt;-------- DRAG THIS LINK AND MOVE IT TO YOUR BOOKMARKS BAR </span>
+            <div style="margin-top: 15px;">
+                Note: This bookmarklet injects a script into your page from <span id="display-url"></span>
+            </div>
+
+            <div id="browser-instructions" class="instructions">
+                <!-- Browser-specific instructions will be injected here -->
+            </div>
+        </div>
+
+        <!-- Form View -->
+        <div id="form-view" class="form-container">
+            Use this form to create an injecting bookmarklet.
+            <form id="bookmarklet-form" method='get'>
+                <div style="margin-bottom: 10px;">Url of script to be injected when you click the bookmarklet: <input id='urlRawText' name='url' type='url' required style="width: 300px;"></div>
+                <div style="margin-bottom: 10px;">Bookmarklet name (optional) : <input type='text' name='name' id='nameText'></div>
+                <div><input id="submitButton" type="submit" value="bookmarklet it!"></div>
+            </form>
+        </div>
+    </div>
+
+    <div style="margin-left: 20px;">
+        <h2><a href="http://en.wikipedia.org/wiki/Bookmarklet" target="_blank">What is a bookmarklet?</a></h2>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const scriptUrl = urlParams.get('url');
+            const scriptName = urlParams.get('name') || urlParams.get('url'); // fallback to URL if name is empty
+
+            const bookmarkletView = document.getElementById('bookmarklet-view');
+            const formView = document.getElementById('form-view');
+
+            if (scriptUrl) {
+                // We have a URL, show the bookmarklet view
+                bookmarkletView.style.display = 'block';
+
+                const bookmarkletBtn = document.getElementById('bookmarklet-btn');
+                const displayUrl = document.getElementById('display-url');
+
+                // Construct the javascript URI.
+                // Creating a script element and appending it to the head.
+                const jsCode = `javascript:(function(){var s=document.createElement('script');s.src='${scriptUrl}';s.type='text/javascript';document.getElementsByTagName('head')[0].appendChild(s);})();`;
+
+                bookmarkletBtn.href = jsCode;
+                bookmarkletBtn.textContent = scriptName;
+                displayUrl.textContent = scriptUrl;
+
+                // Show browser specific instructions
+                showBrowserInstructions();
+            } else {
+                // No URL, show the form
+                formView.style.display = 'block';
+            }
+        });
+
+        function showBrowserInstructions() {
+            const userAgent = navigator.userAgent;
+            const instructionsDiv = document.getElementById('browser-instructions');
+            let instructions = "";
+            let showBarShortcut = "";
+
+            const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+
+            if (userAgent.indexOf("Chrome") > -1) {
+                showBarShortcut = isMac ? "Cmd + Shift + B" : "Ctrl + Shift + B";
+                instructions = `<strong>Tip for Chrome:</strong> If you don't see your bookmarks bar, press <code>${showBarShortcut}</code> to show it.`;
+            } else if (userAgent.indexOf("Firefox") > -1) {
+                showBarShortcut = isMac ? "Cmd + B" : "Ctrl + B"; // Note: Ctrl+B opens sidebar in FF. Bookmarks toolbar is usually view->toolbars.
+                instructions = `<strong>Tip for Firefox:</strong> Right-click near the top of the browser window and select "Bookmarks Toolbar" -> "Always Show" if it's hidden.`;
+            } else if (userAgent.indexOf("Safari") > -1 && userAgent.indexOf("Chrome") === -1) {
+                showBarShortcut = "Cmd + Shift + B";
+                instructions = `<strong>Tip for Safari:</strong> Press <code>${showBarShortcut}</code> to show the Favorites Bar.`;
+            } else {
+                instructions = `<strong>Tip:</strong> You may need to enable your bookmarks bar in your browser settings to drag the button there.`;
+            }
+
+            if (instructions) {
+                instructionsDiv.innerHTML = instructions;
+                instructionsDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
