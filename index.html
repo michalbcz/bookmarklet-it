@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title">Bookmarklet Generator</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- CodeMirror CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1 data-i18n="title">Bookmarklet Generator</h1>
+      <select id="langSelect" class="lang-selector">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="zh">中文</option>
+      </select>
+    </header>
+
+    <div class="card">
+      <div class="tabs">
+        <div class="tab active" data-tab="external" data-i18n="tabExternal">External Script</div>
+        <div class="tab" data-tab="raw" data-i18n="tabRaw">Raw JavaScript</div>
+      </div>
+
+      <div id="externalContent" class="tab-content active">
+        <div class="form-group">
+          <label for="urlInput" data-i18n="labelUrl">URL of script to be injected:</label>
+          <input type="text" id="urlInput" placeholder="https://example.com/script.js">
+        </div>
+      </div>
+
+      <div id="rawContent" class="tab-content">
+        <div class="form-group">
+          <label for="rawCodeInput" data-i18n="labelCode">Raw JavaScript Code:</label>
+          <textarea id="rawCodeInput"></textarea>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="nameInput" data-i18n="labelName">Bookmarklet Name (optional):</label>
+        <input type="text" id="nameInput" placeholder="My Bookmarklet">
+      </div>
+
+    </div>
+
+    <div class="output-section">
+      <div>
+        <a id="bookmarkletLink" class="bookmarklet-btn" href="#">My Bookmarklet</a>
+      </div>
+      <span class="instructions" data-i18n="dragInstruction">&lt;- DRAG THIS LINK TO YOUR BOOKMARKS BAR</span>
+    </div>
+
+    <div class="tutorial-section">
+      <h2 data-i18n="whatIsTitle">What is a bookmarklet?</h2>
+      <p data-i18n="whatIsDesc">A bookmarklet is a small piece of JavaScript code stored as a URL within a bookmark. When clicked, it runs on the current webpage, allowing you to modify the page, extract data, or inject external scripts.</p>
+
+      <h2 data-i18n="howToTitle" style="margin-top: 32px;">How to show the Bookmarks Bar</h2>
+      <ul>
+        <li data-i18n="chrome">Chrome: Press Ctrl+Shift+B (Windows) or Cmd+Shift+B (Mac).</li>
+        <li data-i18n="firefox">Firefox: Right-click the toolbar at the top and select 'Bookmarks Toolbar' > 'Always Show'.</li>
+        <li data-i18n="safari">Safari: Go to View > Show Favorites Bar or press Cmd+Shift+B.</li>
+        <li data-i18n="edge">Edge: Press Ctrl+Shift+B (Windows) or Cmd+Shift+B (Mac).</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- CodeMirror JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+
+  <!-- Translations and App Logic -->
+  <script src="translations.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
